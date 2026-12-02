@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07152f">
+<title>Новогоднее приглашение</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 50% 40%, #183765 0%, #0b1d3b 48%, #030b1b 100%);
+  overflow-x: hidden;
+}
+
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.snowflake {
+  position: absolute;
+  top: -15px;
+  color: white;
+  opacity: 0.8;
+  animation: snowfall linear infinite;
+  text-shadow: 0 0 8px white;
+}
+
+@keyframes snowfall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+.garland {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 75px;
+  border-top: 3px solid #b38b38;
+  border-radius: 50%;
+  transform: translateY(-38px);
+}
+
+.garland span {
+  position: absolute;
+  top: 24px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffe7a0;
+  box-shadow: 0 0 12px 4px #e8b84c;
+  animation: blink 1.5s infinite alternate;
+}
+
+.garland span:nth-child(2n) {
+  background: #fff;
+  box-shadow: 0 0 14px 4px #fff;
+  animation-delay: .5s;
+}
+
+@keyframes blink {
+  from { opacity: .35; }
+  to { opacity: 1; }
+}
+
+.page {
+  min-height: 100vh;
+  padding: 105px 18px 45px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.card {
+  width: 100%;
+  max-width: 590px;
+  padding: 38px 28px;
+  text-align: center;
+  position: relative;
+  border: 1px solid rgba(224, 190, 111, .75);
+  border-radius: 22px;
+  background: linear-gradient(
+    145deg,
+    rgba(20, 45, 81, .96),
+    rgba(5, 17, 38, .96)
+  );
+  box-shadow:
+    0 0 35px rgba(215, 172, 81, .15),
+    inset 0 0 30px rgba(255,255,255,.035);
+  z-index: 2;
+}
+
+.card::before {
+  content: "✦";
+  position: absolute;
+  top: 12px;
+  left: 17px;
+  color: #e6c36f;
+  font-size: 25px;
+}
+
+.card::after {
+  content: "✦";
+  position: absolute;
+  bottom: 12px;
+  right: 17px;
+  color: #e6c36f;
+  font-size: 25px;
+}
+
+.top-label {
+  color: #e9cc83;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+h1 {
+  margin: 18px 0 8px;
+  font-size: clamp(39px, 8vw, 61px);
+  line-height: 1.1;
+  color: #f6dfaa;
+  text-shadow: 0 0 20px rgba(235, 195, 107, .3);
+}
+
+.subtitle {
+  font-size: 18px;
+  color: #fff;
+  letter-spacing: 2px;
+}
+
+.divider {
+  width: 115px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #e6c36f, transparent);
+  margin: 24px auto;
+}
+
+.tree {
+  font-size: 91px;
+  line-height: 1.3;
+  margin: 10px auto;
+  filter: drop-shadow(0 0 17px rgba(255, 218, 135, .25));
+  animation: treeglow 3s ease-in-out infinite alternate;
+}
+
+@keyframes treeglow {
+  from { filter: drop-shadow(0 0 8px #c5a14e); }
+  to { filter: drop-shadow(0 0 25px #f3d58c); }
+}
+
+.invitation {
+  font-size: 17px;
+  line-height: 1.8;
+  color: #f1f3f8;
+  margin: 15px auto;
+  max-width: 440px;
+}
+
+.event-name {
+  color: #f2d48d;
+  font-size: 25px;
+  margin: 18px 0;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 25px 0 18px;
+}
+
+.detail {
+  border: 1px solid rgba(225, 190, 112, .4);
+  border-radius: 13px;
+  padding: 16px 8px;
+  background: rgba(255,255,255,.035);
+}
+
+.detail .symbol {
+  font-size: 24px;
+  display: block;
+  margin-bottom: 7px;
+}
+
+.detail strong {
+  color: #f2d48d;
+  font-size: 15px;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.detail span:last-child {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.location {
+  margin: 15px 0 25px;
+  color: #fff;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.location strong {
+  color: #f2d48d;
+}
+
+button {
+  border: none;
+  border-radius: 40px;
+  padding: 16px 35px;
+  background: linear-gradient(135deg, #f6dfaa, #c79b42);
+  color: #132344;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 22px rgba(220, 178, 91, .3);
+  transition: .3s;
+}
+
+button:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 8px 30px rgba(220, 178, 91, .5);
+}
+
+#response {
+  display: none;
+  margin-top: 18px;
+  color: #f4d996;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.footer {
+  margin-top: 28px;
+  font-size: 13px;
+  color: #c9d1e1;
+  letter-spacing: 1px;
+}
+
+.star {
+  position: fixed;
+  color: #f6d995;
+  font-size: 20px;
+  opacity: .65;
+  animation: twinkle 2s infinite alternate;
+}
+
+.star.one { top: 18%; left: 8%; }
+.star.two { top: 35%; right: 8%; animation-delay: .8s; }
+.star.three { bottom: 15%; left: 12%; animation-delay: .4s; }
+.star.four { bottom: 20%; right: 13%; animation-delay: 1s; }
+
+@keyframes twinkle {
+  from { opacity: .2; transform: scale(.8); }
+  to { opacity: 1; transform: scale(1.3); }
+}
+
+@media (max-width: 480px) {
+  .page { padding: 90px 12px 30px; }
+  .card { padding: 32px 17px; }
+  .invitation { font-size: 15px; }
+  .details { gap: 8px; }
+  .detail { padding: 13px 5px; }
+  .tree { font-size: 76px; }
+  .event-name { font-size: 21px; }
+  .top-label { letter-spacing: 3px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="snow" id="snow"></div>
+
+<div class="garland" id="garland">
+  <span style="left:5%"></span>
+  <span style="left:15%"></span>
+  <span style="left:25%"></span>
+  <span style="left:35%"></span>
+  <span style="left:45%"></span>
+  <span style="left:55%"></span>
+  <span style="left:65%"></span>
+  <span style="left:75%"></span>
+  <span style="left:85%"></span>
+  <span style="left:95%"></span>
+</div>
+
+<div class="star one">✧</div>
+<div class="star two">✦</div>
+<div class="star three">✧</div>
+<div class="star four">✦</div>
+
+<main class="page">
+  <section class="card">
+
+    <div class="top-label">Приглашение на праздник</div>
+
+    <h1>С Новым<br>2027 годом!</h1>
+
+    <div class="subtitle">✨ Время чудес и волшебства ✨</div>
+
+    <div class="divider"></div>
+
+    <div class="tree">🎄</div>
+
+    <div class="event-name">
+      Новогодний вечер
+    </div>
+
+    <p class="invitation">
+      Дорогие друзья!<br>
+      Приглашаем вас разделить с нами
+      атмосферу праздника, радости и волшебства!
+      Пусть этот вечер будет наполнен улыбками,
+      тёплыми встречами и незабываемыми моментами.
+    </p>
+
+    <div class="divider"></div>
+
+    <div class="details">
+      <div class="detail">
+        <span class="symbol">📅</span>
+        <strong>Дата</strong>
+        <span>25 декабря 2026</span>
+      </div>
+
+      <div class="detail">
+        <span class="symbol">🕕</span>
+        <strong>Время</strong>
+        <span>18:00</span>
+      </div>
+    </div>
+
+    <div class="location">
+      <strong>📍 Место встречи</strong><br>
+      Укажите название зала или адрес проведения
+    </div>
+
+    <button onclick="confirmAttendance()">
+      ✨ Я приду! ✨
+    </button>
+
+    <div id="response">
+      Спасибо! Будем рады видеть вас на празднике! 🎄
+      <br>
+      Чтобы подтвердить участие организаторам,
+      свяжитесь с ответственным лицом.
+    </div>
+
+    <div class="footer">
+      Пусть Новый год принесёт счастье и добро!
+    </div>
+
+  </section>
+</main>
+
+<script>
+// Создание падающего снега
+const snow = document.getElementById("snow");
+
+for (let i = 0; i < 65; i++) {
+  const flake = document.createElement("div");
+  flake.className = "snowflake";
+  flake.innerHTML = "❄";
+
+  flake.style.left = Math.random() * 100 + "%";
+  flake.style.fontSize = (8 + Math.random() * 13) + "px";
+  flake.style.animationDuration = (5 + Math.random() * 10) + "s";
+  flake.style.animationDelay = (Math.random() * 10) + "s";
+
+  snow.appendChild(flake);
+}
+
+// Кнопка подтверждения
+function confirmAttendance() {
+  const response = document.getElementById("response");
+  response.style.display = "block";
+
+  document.querySelector("button").innerText = "Спасибо! 🎄";
+
+  response.scrollIntoView({
+    behavior: "smooth",
+    block: "nearest"
+  });
+}
+</script>
+
+</body>
+</html>
